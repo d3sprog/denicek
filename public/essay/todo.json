@@ -7,9 +7,7 @@
   ],
   "events": [
     { "name": "togglehist", "events": [
-      {"kind":"history","event":{"kind":"toggleEditHistory"}}
-    ] },
-    { "name": "create", "events": [
+      {"kind":"history","event":{"kind":"toggleEditHistory"}},
       {"kind":"command","event":{"kind":"typeCommand","text":":"}},
       {"kind":"command","event":{"kind":"typeCommand","text":"t"}},
       {"kind":"command","event":{"kind":"typeCommand","text":"1"}},
@@ -34,7 +32,9 @@
       {"kind":"command","event":{"kind":"typeCommand","text":"t"}},
       {"kind":"enterCommand"},
       {"kind":"view","event":{"kind":"moveCursor","direction":"next"}},
-      {"kind":"view","event":{"kind":"moveCursor","direction":"next"}},
+      {"kind":"view","event":{"kind":"moveCursor","direction":"next"}}
+    ] },
+    { "name": "create", "events": [
       {"kind":"command","event":{"kind":"typeCommand","text":":"}},
       {"kind":"command","event":{"kind":"typeCommand","text":"c"}},
       {"kind":"command","event":{"kind":"typeCommand","text":"m"}},

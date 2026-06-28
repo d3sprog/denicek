@@ -1,12 +1,12 @@
 { "steps": [
-    { "name":"start", "before": [], "events":["start"] },
-    { "name":"normalize", "before": ["start"], "events":["normalize"] },
-    { "name":"save", "before": ["start", "normalize"], "events":["save"] },
-    { "name":"replay", "before": ["start", "normalize", "save"  ], "events":["replay"] },
-    { "name":"done", "before": ["start", "normalize", "save","replay" ], "events":[] }
+    { "name":"start", "before": ["init"], "events":["start"] },
+    { "name":"normalize", "before": ["init","start"], "events":["normalize"] },
+    { "name":"save", "before": ["init","start", "normalize"], "events":["save"] },
+    { "name":"replay", "before": ["init","start", "normalize", "save"  ], "events":["replay"] },
+    { "name":"done", "before": ["init","start", "normalize", "save","replay" ], "events":[] }
   ],
   "events": [
-    { "name": "start", "events": [
+    { "name": "init", "events": [
       {"kind":"command","event":{"kind":"typeCommand","text":":"}},
       {"kind":"command","event":{"kind":"typeCommand","text":"h"}},
       {"kind":"command","event":{"kind":"typeCommand","text":"e"}},
@@ -51,7 +51,10 @@
       {"kind":"command","event":{"kind":"typeCommand","text":"L"}},
       {"kind":"command","event":{"kind":"typeCommand","text":"d"}},
       {"kind":"command","event":{"kind":"typeCommand","text":"!"}},
-      {"kind":"enterCommand"},{"kind":"view","event":{"kind":"moveCursor","direction":"forward"}},
+      {"kind":"enterCommand"}      
+    ]},
+    { "name": "start", "events": [
+      {"kind":"view","event":{"kind":"moveCursor","direction":"forward"}},
       {"kind":"view","event":{"kind":"moveCursor","direction":"forward"}},
       {"kind":"view","event":{"kind":"moveCursor","direction":"forward"}},
       {"kind":"view","event":{"kind":"moveCursor","direction":"forward"}},

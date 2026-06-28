@@ -1,7 +1,25 @@
 <!doctype html>
 <html>
 <head>
-  <title>Fable</title>
+  <title>Denicek: Computational substrate for document-oriented end-user programming</title>
+
+  <meta name="description" content="Programming by demonstration, collaborative editing, incremental recomputation and handling of schema change can make programming easier, but how can we support all of them in a single system? Denicek provides a computational substrate that makes it easy to implement programming systems that support all of those programming experiences.">
+
+  <link rel="canonical" href="https://tomasp.net/denicek">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Denicek: Computational substrate for document-oriented end-user programming">
+  <meta property="og:description" content="Programming by demonstration, collaborative editing, incremental recomputation and handling of schema change can make programming easier, but how can we support all of them in a single system? Denicek provides a computational substrate that makes it easy to implement programming systems that support all of those programming experiences.">
+  <meta property="og:url" content="https://tomasp.net/deniek">
+  <meta property="og:image" content="https://tomasp.net/denicek/essay/banner.png">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Denicek: Computational substrate for document-oriented end-user programming">
+  <meta name="twitter:description" content="Programming by demonstration, collaborative editing, incremental recomputation and handling of schema change can make programming easier, but how can we support all of them in a single system? Denicek provides a computational substrate that makes it easy to implement programming systems that support all of those programming experiences.">
+  <meta name="twitter:image" content="https://tomasp.net/denicek/essay/banner.png">
+
   <meta http-equiv='Content-Type' content='text/html; charset=utf-8'>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/line-awesome/1.3.0/line-awesome/css/line-awesome.min.css" integrity="sha512-vebUliqxrVkBy3gucMhClmyQP9On/HAWQdKDXRaAlb/FKuTbxkjPKUyqVOxAcGwFDka79eTF+YXwfke1h3/wfg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -22,7 +40,7 @@
     a { color:#4D71C6; text-decoration:none; }
     a:hover, a:active { text-decoration:underline; }
     section.comment p, section.comment li { font:13pt 'Inter', sans-serif; line-height:1.5em; color:#071C4F; }
-    li strong, p strong { font-weight:500; }
+    li strong, p strong { font-weight:600; }
     p.info { font-size:15pt; line-height:1.5em; margin:30px 0px; }
     p.info i { font-size: 13pt; margin:0px 5px 0px 0px; }
     p.info .sep { margin:0px 5px; }
@@ -227,8 +245,8 @@
     .chapter-app .doc button { height:25px; width:50px; border-radius:0px; border-style:none; background:#b83f45; color:white; margin:4px 0px; font-weight:400; font-family:'Inter', sans-serif; }
     .chapter-app .doc .treedoc { width:400px; margin:20px auto; }
     .chapter-app .doc ul { width:400px; background:white; border:solid 1px #d0d0d0; box-shadow:0px 5px 8px 8px #e0e0e0; margin:20px auto; padding:0px; }
-    .chapter-app .doc ul li { font-size: 14pt; font-weight:200; font-family:'Inter', sans-serif; list-style-type: none; margin:4px 0px 4px 0px; padding:0px; }
-    .chapter-app .doc ul li input { margin:8px; float:left; }
+    .chapter-app .doc ul li { font-size: 14pt; font-weight:200; font-family:'Inter', sans-serif; list-style-type: none; margin:4px 0px 4px 4px; padding:0px; clear:both; }
+    .chapter-app .doc ul li input { margin:6px 8px 6px 4px; float:left; }
     .chapter-app .doc ul li:has(input:checked) { color:#c0c0c0; text-decoration:line-through; }
     .chapter-app .doc ul li input:checked { color:#c0c0c0; opacity:0.5; }
     #chapter5 .doc p { width:230px; margin:20px auto; background:white; border:solid 1px #d0d0d0; box-shadow:0px 5px 8px 8px #e0e0e0; padding:5px;  }
@@ -236,24 +254,32 @@
     #chapter5 .treedoc { text-align: left; }
     #chapter5 .doc button { width:110px; padding:6px 0px; margin:0px 10px; font-size:11pt; height:30px; }
 
+    #chapter6 .doc>div { display:flex; flex-direction:column; }
+    #chapter6 .doc>div h1 { order:-2; }
+    #chapter6 .doc>div #analysis { order:-1; }
+    
     #chapter6 .doc { background: #faf8f2; border: 1px solid #e2d9c5; border-radius:10px; padding:0px 20px 50px 20px; }
-    #chapter6 .doc h1 { font-family:'Newsreader', serif; font-size:22pt; color:#24405D; margin:20px 0px 5px 0px; }
-    #chapter6 .doc h2 { font-family:'Newsreader', serif; font-size:16pt; color:#527291; margin:15px 0px 10px 0px; }    
+    #chapter6 .doc h1 { font-family:'Newsreader', serif; font-size:24pt; color:#24405D; margin:20px 0px 5px 0px; }
+    #chapter6 .doc h2 { font-family:'Newsreader', serif; font-size:18pt; color:#527291; margin:15px 0px 10px 0px; }    
     #chapter6 .table-box { max-width:610px; max-height:180px; overflow:auto; overscroll-behavior:none; margin:0px 0px 30px 20px;  scrollbar-width:thin; }
     #chapter6 .doc x-formula { font-family: 'roboto mono', monospace; font-size:14px; }
-    #chapter6 table { border-collapse:collapse; width:100%; max-width:600px; }
-    #chapter6 th, #chapter6 td { padding:6px 8px; text-align: left; border-style: none; font:10pt 'Newsreader', serif; font-weight:300; }
-    #chapter6 th { font-weight:600; background:#24405D; color:white;  }
-    #chapter6 table th:first-child { border-top-left-radius:6px; border-bottom-left-radius:6px; }
-    #chapter6 table th:last-child { border-top-right-radius:6px; border-bottom-right-radius:6px; }
-    #chapter6 table td:first-child { border-top-left-radius:4px; border-bottom-left-radius:4px; }
-    #chapter6 table td:last-child { border-top-right-radius:4px; border-bottom-right-radius:4px; }
-    #chapter6 thead { position:sticky; top:0px; z-index:2; }
-    #chapter6 table tr:nth-child(even) td {background: #ECEBE6;}
+    #chapter6 .doc table { border-collapse:collapse; width:100%; max-width:600px; }
+    #chapter6 .doc th, #chapter6 .doc td { padding:6px 8px; text-align: left; border-style: none; font:10pt 'Newsreader', serif; font-weight:300; }
+    #chapter6 .doc th { font-weight:600; background:#24405D; color:white;  }
+    #chapter6 .doc table th:first-child { border-top-left-radius:6px; border-bottom-left-radius:6px; }
+    #chapter6 .doc table th:last-child { border-top-right-radius:6px; border-bottom-right-radius:6px; }
+    #chapter6 .doc table td:first-child { border-top-left-radius:4px; border-bottom-left-radius:4px; }
+    #chapter6 .doc table td:last-child { border-top-right-radius:4px; border-bottom-right-radius:4px; }
+    #chapter6 .doc thead { position:sticky; top:0px; z-index:2; }
+    #chapter6 .doc table tr:nth-child(even) td {background: #ECEBE6;}
     #chapter6 .main { max-height:820px; }
     #chapter6 .doc { max-height:600px; overflow-y:auto; }
     #chapter6 .edits { max-height:800px; }
     #chapter6 .ctx { z-index:3; }
+    #chapter6 #analysis p { font-family:'Newsreader', serif; font-size:13pt; margin:0px 0px 2px 10px; }
+    #chapter6 #analysis p x-prim-str { color: #7a6a50; }
+    #chapter6 #analysis p x-prim-num { font-weight:500; }
+    #chapter6 #analysis .selector { overflow-wrap: anywhere;  word-break: break-all; }
     
     .chapter-nb section { background:#F2F9F6;} 
     .chapter-nb section.comment { background:white; align-self:start; padding-bottom:50px; } 
@@ -261,6 +287,7 @@
     .chapter-nb .treedoc { max-height:600px; overflow-y:auto; }
     .chapter-nb .main { max-height:none; background:#F2F9F6; }
     .chapter-nb .notebook * { margin:0px; padding:0px; }
+    .chapter-nb .notebook .treedoc .treebody { padding-left:10px; }    
     .chapter-nb .notebook { background:#F2F9F6; padding:10px 10px 50px 10px }
     .chapter-nb .cell { background:white; margin:15px 0px 15px 0px; border-left:5px solid #f0f0f0; border-right:5px solid #f0f0f0; padding:8px 12px; }
     .chapter-nb .cell-text { border-color:#92D1C6; }
@@ -370,24 +397,26 @@
     <p><strong>Figure 1.</strong> Program is a sequence of edits that can be replied to construct a document.</p>
     </div>
 
-    <p>Researchers have envisioned many <strong>programming experiences</strong> that make programming easier.      
+    <p>To make programming easier, researchers came up with many appealing <strong>programming experiences</strong>.
       In programming by demonstration, we create programs by showing what we want to achieve 
-      using specific values, while concrete programming is built around the idea of copying 
+      using specific values. In concrete programming, we reuse logic by copying 
       and modifying parts of programs. We also need support for collaborative editing, 
       on-demand recomputation when parts of a program change, and automatic updating of code when
       a relevant schema changes. 
     </p>
-    <p>Building a programming system that supports multiple such features is hard. Denicek is
+    <p>Building a programming system that supports all of these at the same time. Denicek is
       a <strong>computational substrate</strong> that represents programs as sequences of 
-      interactions that edit a document. It provides primitive operations
-      for applying edits, merging edits, and detecting conflicts. As it turns out, many of the
+      document edits. It provides primitive operations
+      for applying edits, merging edits, and detecting conflicts. As it turns out, all of the
       above programming experiences can be easily built on top of this simple structure.
     </p>
-    <p>This interactiv essay demonstrates a basic web-based programming system based on Denicek.
-      It walks you through the solutions to a couple of standard challenge problems, like
-      building a counter app, todo list, and managing a conference. The demos replay actions
-      using the real Denicek implementation, so you can also explore on your own!
+    
+    <p>This interactiv essay demonstrates two programming systems built on top of Denicek.
+      It walks you through the solutions to a couple of standard challenge problems like
+      building a counter, todo list, and managing a conference. The demos use
+      a real Denicek implementation, so you can also explore on your own!
     </p>
+    <p style="font-weight:600;">How exactly does it work? Check out our <a href="https://tomasp.net/academic/papers/denicek/uist-2025.pdf">UIST 2025 paper</a> for more details!</p>
   </section>
 
   <nav>
@@ -426,9 +455,9 @@
         <span class="circle"><i class="las la-angle-right"></i></span> to replay a 
         single event.</p>
       
-      <p>In the first step, we enter <kbd>:hellos=&lt;ul&gt;</kbd> to add a new record with the 
-        <code>&lt;ul&gt;</code> tag as a field <code>hellos</code>.
-        We then add multiple <code>&lt;li&gt;</code> records as children and set their
+      <p>The demo already contains a record with the <code>&lt;ul&gt;</code> tag and <code>hellos</code> as its identifier.
+        We then add multiple <code>&lt;li&gt;</code> records as children of this record using
+        <kbd>:cz=&lt;li&gt;</kbd> (where <code>cz</code> is the name of the added record field) and set their
         field <code>greeting</code> to a greeting in various languages.</p>
 
       <p>The demo controls the actual Denicek, so you can also explore on your own!
@@ -936,15 +965,86 @@
   <div class="chapter" id="chapter6">
   <div class="sidebyside">
   <section>
-    <h2><strong>Chapter 6:</strong> Analysis</h2>
+    <h2><strong>Chapter 6:</strong> Analysing traffic accidents</h2>
     <div id="chapter6-demo" class="webnicek-demo" data-file="essay/traffic.json"></div>
   </section>
   <section class="comment"> 
     <div id="chapter6-start" data-speed="1">
-      <h3><strong>Step 1:</strong> x</h3>
-      xx
+      <h3><strong>Step 1:</strong> Managed copy &amp; paste</h3>
+      <p>When you need to write two similar compu&shy;tations, it is very tempting to use copy &amp; paste
+        and then modify the copy. Everyone knows this is a bad idea &mdash; if you then need to make
+        a change, you have to modify all copies and it is easy to miss one.
+      </p>
+      <p>Denicek keeps track of copying in document, and so it is possible to copy parts of a document,
+        but then make copies to all of them. Doing this relies on the ability to merge edits
+        and move through the edit history.</p>
+      <p>In this demo, we use the <code>read-csv</code> formula in Denicek to load a CSV into
+        a table. We load two data tables and want to do the same simple calculation over both tables.
+        In the first step, we load the data and sum the values in the <code>total</code> column.
+      </p>
     </div>
-    </section>
+    <div id="chapter6-formulas" data-speed="1">
+      <h3><strong>Step 2:</strong> Adding an (incorrect) formula</h3>
+      <p>Note that the <code>read-csv</code> operation returns a document part, which is 
+        a nested record representing a table, containing a list of rows, which are, again, just
+        nested records (with fields matching column names). The additional nesting makes it possible 
+        to style the table nicely, but we have to access the rows using <code>result/table/data/*</code> and
+        the values in each row using <code>total/value</code>.</p>
+      <p>When we evaluate the two <code>sum</code> formulas, we get the correct totals. You can try
+        this on your own using <kbd>Alt</kbd>+<kbd>E</kbd>. If you view the edit history using 
+        <kbd>Alt</kbd>+<kbd>H</kbd>, you'll see the evaluated edits (with dashed borders) and you 
+        can retrace how the evaluation proceeds using <kbd>Ctrl</kbd>+<kbd><i class="las la-arrow-up"></i></kbd>
+        and <kbd>Ctrl</kbd>+<kbd><i class="las la-arrow-down"></i></kbd>.</p>
+      <p>We now construct a slightly more complex formula. We want to count the average deaths per
+        year and round the result, but get things the wrong way round calculating <em>round(count/sum, 2)</em> 
+        rather than <em>round(sum/count, 2)</em>. </p>
+    </div>
+    <div id="chapter6-copy" data-speed="1">
+      <h3><strong>Step 3:</strong> Copying the (incorrect) formula</h3>
+      <p>We do not notice our error and continue by copying the incorrect formula. To calculate the
+        average for rail accidents, we replace the two selectors in the formula, changing the 
+        source from the <code>avia</code> table to the <code>rail</code> table. The structure
+        of the formula remains unchanged and so both formulas now divide the two numbers in an
+        incorrect way.</p>
+      <p>At this point, we notice our error &mdash; perhaps because the two numbers we get, 
+        <em>0.7</em> and <em>0.28</em> seem wrong &mdash; and want to correct the formulas. 
+        The key fact that will make this possible is that the second formula is a copy of the
+        first and Denicek keeps track of this information. If you view the edit history using
+        <kbd>Alt</kbd>+<kbd>H</kbd>, you'll see that the edit number 41 (you'll need to click
+        "+68 more operations" to expand the history) copied the node <code>/analysis/aavia/f</code>
+        into <code>/analysis/arail/f</code>.</p>
+    </div>
+    <div id="chapter6-fix" data-speed="1">
+      <h3><strong>Step 4:</strong> Rewriting the edit history</h3>
+      <p>
+        There is a lot going on in this step, so you may be better off replaying the interactions
+        in this demo one step at the time using the <span class="circle"><i class="las la-angle-right"></i></span>
+        button!
+      </p>
+      <p>First, we remove all the evaluated edits using <kbd>Alt</kbd>+<kbd>T</kbd> so that we
+        can see the formulas and understand what went wrong. We also open the history panel using
+        <kbd>Alt</kbd>+<kbd>H</kbd>.</p>
+      <p>Now the key trick is to navigate through the edit history to a point 
+        before the <code>copy</code> edit that duplicated the incorrect formula.
+        Then we can create a <em>fork</em> in the edit history using <kbd>Alt</kbd>+<kbd>F</kbd>.
+        Denicek remembers the original branch with further edits, but lets us apply more
+        edits on top of the earlier point in history.</p>
+      <p>Once we are in a new branch of edits, we can apply the necessary fix. We simply swap
+        the <code>left</code> and <code>right</code> arguments of the division. This is done
+        using three <code>updid</code> edits (by first renaming <code>right</code> to <code>tmp</code>).
+      </p>
+    </div>
+    <div id="chapter6-merge" data-speed="1">
+      <h3><strong>Step 5:</strong> Reconciling the formula edits</h3>
+      <p>Now that we fixed the original formula, Denicek can automatically propagate the 
+        fix to the copy. The trick is to merge the edits made in the new branch with the 
+        original branch. This propagates the fix (F) through the copy edit (C), resulting in 
+        a new copy of the fix (F') that is applied to the copy of the formula:</p>
+      <img src="essay/mergecp.png" style="max-width:80%;margin:auto;display:block;width:300px;">
+      <p>
+      </p>
+    </div>
+  </section>
   </div>
   </div>
 
@@ -1007,8 +1107,9 @@
 
     </div>
     <div id="chapter7-coding" data-speed="1">
-      <h3><strong>Step 2:</strong> foof</h3>
-
+      <h3><strong>Step 3:</strong> Turning grid to code</h3>
+      <p>Now </p>
+        
     </div>
     <div id="chapter7-visualize" data-speed="1">
       <h3><strong>Step 2:</strong> foof</h3>

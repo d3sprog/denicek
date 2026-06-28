@@ -95,6 +95,7 @@ and ApplicationState =
 type DocumentEvent = 
   | UndoLastEdit
   | Evaluate of all:bool
+  | Unevaluate
   | MergeEdits of Edit list
   | SetEditIndex of int
   | MoveEditIndex of int 
@@ -499,7 +500,10 @@ module Document =
         { state with 
             EvaluatedEdits = state.EvaluatedEdits @ extraEval              
             DisplayEditIndex = System.Int32.MaxValue }
-  
+
+    | Unevaluate -> 
+        { state with EvaluatedEdits = []; DisplayEditIndex = min state.DisplayEditIndex (state.DocumentEdits.Length - 1) }        
+
     | MergeEdits edits ->
         let merged, hashMap = Merge.mergeHistories Merge.IgnoreConflicts state.DocumentEdits edits
 
@@ -725,6 +729,10 @@ module Shortcuts =
       Header = "Paste copied at marked nodes"
       IconCode = "las la-paste"
       Events = [ CommandEvent(CancelCommand); CommandEvent(TypeCommand "!v"); EnterCommand ] }
+    { Key = "t"
+      Header = "Undo all evaluated edits"
+      IconCode = "las la-stop"
+      Events = [ DocumentEvent(Unevaluate) ] }
     { Key = "z"
       Header = "Undo last edit"
       IconCode = "las la-undo-alt"
@@ -1092,7 +1100,7 @@ module Commands =
         ] 
     ]
 
-  let renderContext id state trigger =
+  let renderContext (id:string) state trigger =
     if state.CommandState.Command = "" && not state.CommandState.AltMenuDisplay then [] else
     let cur = Browser.Dom.document.querySelectorAll($"#{id} .cursor")
     if cur.length = 0 then [] else
@@ -1483,6 +1491,7 @@ module EventLogger =
     | MoveEditIndex i -> jsObj [ "kind", box "moveEditIndex"; "offset", box i ]
     | ForkHistory -> jsObj [ "kind", box "forkHistory" ]
     | MergeHistory -> jsObj [ "kind", box "mergeHistory" ]
+    | Unevaluate -> jsObj [ "kind", box "unevaluate" ]
 
   let serializeCursor ((path, modif):Cursor) =
     let m = match modif with Before -> "before" | After -> "after"
@@ -1549,6 +1558,7 @@ module EventLogger =
     | "moveEditIndex" -> MoveEditIndex(o?offset)
     | "forkHistory" -> ForkHistory
     | "mergeHistory" -> MergeHistory
+    | "unevaluate" -> Unevaluate
     | k -> failwith $"deserializeDocumentEvent: unexpected kind '{k}'"
 
   let deserializeAppEvent (o:obj) : ApplicationEvent =

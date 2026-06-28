@@ -98,7 +98,7 @@ module WebDemo =
         yield renderStep state step i s.Name
     ]
 
-  let webnicekRender trigger (state:Webnicek.ApplicationState) = [
+  let webnicekRender id trigger (state:Webnicek.ApplicationState) = [
     h?div [ "class" => "main" ] [
       yield h?div [ "class" => "doc" ] [
         let doc = state.DocumentState.CurrentDocument // TODO: Restore... Matcher.applyMatchers state.CurrentDocument 
@@ -152,7 +152,7 @@ module WebDemo =
           let stepEl = Browser.Dom.document.getElementById(state.DemoId + "-" + g)
           let speed = stepEl?dataset?speed
           let speed = match System.Double.TryParse(speed) with true, f -> f | _ -> 1.0
-          if auto then Browser.Dom.window.setTimeout((fun () -> trigger (PlayStep true)), int (float es.[i].Timeout / speed)) |> ignore
+          if auto then Browser.Dom.window.setTimeout((fun () -> trigger (PlayStep true)), int (float es.[i].Timeout / speed / 100.)) |> ignore
           update appUpdate logAppEvent state trigger (ApplicationEvent es.[i].Event) |> withRepl auto step (i + 1)
     | PlayStep _ -> state
         
@@ -311,7 +311,7 @@ module WebnicekDemos =
       let id = (demoId + "-demo")
       let trigger, _, getState = 
         createVirtualDomApp id initial 
-          (WebDemo.render WebDemo.webnicekRender) 
+          (WebDemo.render (WebDemo.webnicekRender id)) 
           (WebDemo.update Webnicek.update logAppEvent)
       let activate () = 
         Log.log "essay" $"Activating '{demoId}'"
