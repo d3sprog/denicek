@@ -60,8 +60,9 @@
     section.comment ul { margin:0px; padding:0px 15px; }
     section.comment ul.wide li { margin-bottom:8px; }
     section.comment p em { font-style:normal; font-weight:200; }
-    div.imgbox { background:#F2F0E8; border-radius:20px;float:right;max-width:250px;padding:20px 10px;margin:30px 0px 50px 20px; text-align: center; }
-    div.imgbox p { font-size:12pt; margin:0px; }
+    section.comment li em { font-style:normal; font-weight:200; }
+    div.imgbox { background:#F2F0E8; border-radius:20px;float:right;padding:20px 10px;margin:30px 0px 50px 20px; text-align: center; }
+    div.imgbox p { line-height:15pt; font-size:11pt; }
 
     nav { max-width: 1000px; margin:30px auto;  text-align: center; }
     nav a { font:12pt 'Merriweather', serif; font-weight:300; padding:7px 15px;  background:#071C4F; color:white; border-style:none; border-radius:15px; margin:5px; cursor: pointer; display:inline-block; }
@@ -392,7 +393,7 @@
       <i class="fa fa-envelope"></i><a href="mailto:tomas@tomasp.net">tomas@tomasp.net</a> <span class="sep">|</span> <i class="fa-brands fa-bluesky"></i><a href="https://bsky.app/profile/tomasp.net">@tomasp.net</a>
     </p>
     
-    <div class="imgbox">
+    <div class="imgbox" style="max-width:250px;">
     <img src="essay/docs.png" style="max-width:80%;" />
     <p><strong>Figure 1.</strong> Program is a sequence of edits that can be replied to construct a document.</p>
     </div>
@@ -404,19 +405,19 @@
       on-demand recomputation when parts of a program change, and automatic updating of code when
       a relevant schema changes. 
     </p>
-    <p>Building a programming system that supports all of these at the same time. Denicek is
+    <p>Building a programming system that supports all of these at the same time is hard. Denicek is
       a <strong>computational substrate</strong> that represents programs as sequences of 
       document edits. It provides primitive operations
-      for applying edits, merging edits, and detecting conflicts. As it turns out, all of the
-      above programming experiences can be easily built on top of this simple structure.
+      for applying edits, merging edits, and detecting conflicts. This simple structure
+      makes it easy to implement the above programming experiences.
     </p>
     
-    <p>This interactiv essay demonstrates two programming systems built on top of Denicek.
+    <p>This interactive essay demonstrates two programming systems built on top of Denicek.
       It walks you through the solutions to a couple of standard challenge problems like
       building a counter, todo list, and managing a conference. The demos use
       a real Denicek implementation, so you can also explore on your own!
     </p>
-    <p style="font-weight:600;">How exactly does it work? Check out our <a href="https://tomasp.net/academic/papers/denicek/uist-2025.pdf">UIST 2025 paper</a> for more details!</p>
+    <p style="font-weight:600;">How exactly does it work? Check out our <a href="https://tomasp.net/academic/papers/denicek/">UIST 2025 paper</a> for more details!</p>
   </section>
 
   <nav>
@@ -1042,6 +1043,11 @@
         a new copy of the fix (F') that is applied to the copy of the formula:</p>
       <img src="essay/mergecp.png" style="max-width:80%;margin:auto;display:block;width:300px;">
       <p>
+        You can easily do this yourself! Use <kbd>Alt</kbd>+<kbd>U</kbd> to hide the source
+        code and then use <kbd>Alt</kbd>+<kbd>M</kbd> to merge the edits with the original
+        branch. You'll see six <code>updid</code> edits renaming the fields for both
+        <code>aavia</code> and <code>arail</code> formulas. Then use <kbd>Alt</kbd>+<kbd>E</kbd>
+        to evaluate the formulas and see the correct results!
       </p>
     </div>
   </section>
@@ -1102,70 +1108,102 @@
         <li>When you click in a header and change the value, Datnicek suggests to rename
           the header. It also suggests to drop it, or split the column.</li>
       </ul>
-      <p>Denicek stores information about the applied transformations in the document and
-        so you can see them using <kbd>Alt</kbd>+<kbd>U</kbd>.
-
     </div>
     <div id="chapter7-coding" data-speed="1">
-      <h3><strong>Step 3:</strong> Turning grid to code</h3>
-      <p>Now </p>
+      <h3><strong>Step 3:</strong> Turning grid to code</h3>     
+      <p>Datnicek stores information about the interactively applied 
+        transformations in two ways. First, they are stored as normal edit history
+        and you can see them in the history panel, which you can open using <kbd>Alt</kbd>+<kbd>H</kbd>.
+        The panel shows edits for each grid cell individually. However, the edits are
+        also stored in the document itself. If you view the source using
+        <kbd>Alt</kbd>+<kbd>U</kbd>, you can see them in the source code for the 
+        grid cell under <code>&lt;edits&gt;</code> (towards the end, after the data table).</p>
+
+      <p>A user experience that some interactive notebook systems support is turning the 
+        recorded edits into code. Datnicek can do this too, using the 
+        <em>Insert as code cell</em> action in the grid cell.
+        The action generates code that corresponds to the edits, which makes it easy to write
+        reusable data cleanup code.</p>
+
+      <p>In the demo, we turn the interactive edits into code and then remove the grid
+        cell to save space on the screen. We then add the <code>sum()</code> call to count
+        the total number of accidents per year.
+      </p>
         
     </div>
     <div id="chapter7-visualize" data-speed="1">
-      <h3><strong>Step 2:</strong> foof</h3>
+      <h3><strong>Step 4:</strong> Visualizing the results</h3>
+      <p>In the final step, we add a simple data visualization using the editor in the code cell.
+        You can do this yourself by choosing from the operations offered by the code editor.
+        After clicking "+", we select <code>vis</code> to create a visualization,
+        <code>bar</code> for a bar chart, and choose <code>data=aviaTotal</code> as the data source.
+      </p>
+      <p>
+        Datnicek notebooks show a different aspect of Denicek. Rather than 
+        focusing on specific user experiences, it illustrates the idea that Denicek
+        works as a <em>computational substrate</em>. It can be used as a basis for different
+        kinds of programming systems. The notebook system uses:
+      </p>
+      <ul>
+        <li>Structure editing</li>
+        <li>Collaborative editing</li>
+        <li>Code completion</li>
+        <li>Output invalidation</li>
+        <li>Interactive data cleaning</li>
+        <li>Cleaning code synthesis</li>
+      </ul>
+      <p>All of these features were developed in specialised data science tools; implementing
+        them is significantly easier on top of the Denicek substrate.</p>
+
 
     </div>
   </section>
   </div>
   </div>
 
-  <!--
-  <section>
-      <h2>Programming experiences</h2>
-      <p>There are many programming experiences that go beyond just writing code. In <strong>programming by demonstration</strong> (<a href="#refs">Smith, 1975</a>) programs are created by demonstrating the proces using concrete values,
-        suport for <strong>collaborative editing</strong> (<a href="#refs">Kleppmann et al., 2019</a>) is vital for working togther, 
-        <strong>incremental recomputation</strong> (<a href="#refs">Teitelbaum et al., 1981</a>) gives fast feedback by only reevaluating parts of programs,
-        <strong>schema change control</strong> (<a href="#refs">Edwards et al., 2025</a>) can automatically update program when the structure of data changes,
-        <strong>end-user debugging</strong> (<a href="#refs">Ko et al., 2009</a>) lets us understand where values came from, and
-        <strong>concrete programming</strong> (<a href="#refs">Edwards, 2005</a>) makes it possibly to create abstractions using managed copy and paste.</p>
+  <section class="comment">
+    <h2>Conclusions</h2>
 
-    <h2>The Denicek substrate</h2>
-    <p>The problem is that supporting these programming experiences in a programming system based on 
-      underlying textual substrate is hard. Denicek is a <strong>computational substrate</strong> that
-      makes it possible to build programming systems that support the above.</p>
-    <p>
-      The key idea in Denicek is to represent programs as a <strong>series of edits</strong> that transform a document.
-      Data and code are nodes in the document. Programming or editing data results in document edits. 
-      Entering data into textboxes in the document also yields document edits.
-      </p>
-    <p>
-      The Denicek substrate provides three basic operations on edit histories. It can replay the history
-      to construct the current version of a document. It can merge two edit histories that have diverged
-      and it can detect conflicts between branches. It turns out that many of the above programming experiences
-      can be expressed in terms of these three primitive operations.
-    </p>
-  </section>
+    <p>The idea behind Denicek is that a suitable underlying <em>computational substrate</em>
+      can make it easier to support programming experiences that future programming environments
+      need. The key operations provided by the Denicek substrate are merging of edit histories and
+      conflict detection. Those are not used only for collaborative editing, but are behind the
+      implementation of many other programming experiences, illustrated by the demos in this
+      essay: </p>
 
-  <section>
-    <h2 id="refs">References</a></h2>
-    <ul class="refs">
-      <li><strong>Smith, David Canfield</strong> (1975). <a href="https://apps.dtic.mil/sti/html/tr/ADA016811/index.html">Pygmalion: a creative programming environment.</a> Stanford University.</li>
-      <li><strong>Kleppmann, Martin, et al.</strong> (2019). <a href="https://dl.acm.org/doi/10.1145/3359591.3359737">Local-first software: you own your data, in spite of the cloud.</a> Proceedings of the 2019 ACM SIGPLAN International Symposium on New Ideas, New Paradigms, and Reflections on Programming and Software.</li>
-      <li><strong>Teitelbaum, Tim, and Thomas Reps.</strong> (1981). <a href="https://dl.acm.org/doi/abs/10.1145/358746.358755">The Cornell program synthesizer: a syntax-directed programming environment.</a> Communications of the ACM</li>
-      <li><strong>Edwards, Jonathan, et al.</strong> (2025). <a href="https://programming-journal.org/2025/9/2/">Schema Evolution in Interactive Programming Systems.</a> Art, Science, and Engineering of Programming.</li>
-      <li><strong>Ko, Amy J., and Brad A. Myers.</strong> (2009). <a href="https://dl.acm.org/doi/abs/10.1145/1518701.1518942">Finding causes of program output with the Java Whyline.</a> Proceedings of the SIGCHI Conference on Human Factors in Computing Systems.</li>
-      <li><strong>Edwards, Jonathan.</strong> (2005). <a href="https://dl.acm.org/doi/abs/10.1145/1094811.1094851">Subtext: uncovering the simplicity of programming.</a> Proceedings of the 20th Annual ACM SIGPLAN Conference on Object-Oriented Programming, Systems, Languages, and Applications.</li>
+    <div class="imgbox" style="max-width:350px;">
+    <img src="essay/exps.png" style="max-width:90%;" />
+    <p style="margin:0px 20px"><strong>Figure 2.</strong> Unreasonable effectiveness of merging of edit histories.</p>
+    </div>
+
+    <ul class="wide">
+      <li><strong>Programming by demonstration</strong> (<a href="#chapter1">Chapters 1</a>, <a href="#chapter2">2</a>, <a href="#chapter5">5</a>, and <a href="#chapter7">7</a>) makes it possible to create programs by demonstrating the process using concrete values. Merging is used to correctly reply edits.</li>
+      <li><strong>Incremental recomputation</strong> (<a href="#chapter4">Chapters 4</a>, and <a href="#chapter7">7</a>) only reevaluates parts of programs. The implementation relies on conflict detection between edits.</li>
+      <li><strong>Collaborative editing</strong> (<a href="#chapter3">Chapters 3</a>, and <a href="#chapter4">4</a>) enable working on a shared document offline. Merging ensures changes are reconciled correctly.</li>
+      <li><strong>Schema change control</strong> (<a href="#chapter2">Chapters 2</a>, and <a href="#chapter3">3</a>) updates a program when the structure of data changes. The merging operation handles the update.</li>
+      <li><strong>Concrete programming</strong> (<a href="#chapter6">Chapter 6</a>) makes it possible to treat managed copy &amp; paste operation as a mechanism for introducing abstractions.</li>
+      <li><strong>End-user debugging</strong> (<a href="#chapter4">Chapter 4</a>) shows where values come from. This relies on evaluation mechanism based on copying parts of a document.</li>
     </ul>
-  </section>
--->
-  <section>
-    <h2>Conclusions</a></h2>
-    <p>Somehitng short here</p>
+
+    <p>There are many interesting directions to explore that Denicek does not address.
+      First, there are two ways in which computations are expressed in Denicek. They can be written as formulas, or expressed by demonstration. 
+      An interesting problem is how to unify the two. Second, the underlying merging mechanism is based on operational transform (OT), which
+      is difficult to implement correctly and the experience building Denicek confirms that! It would be interesting to see if an alternative
+      design, for example based on CRDTs make this easier; see below for some experimental work. Third,
+      there are also various interesting questions related to checking of the document structure. For example, when creating a new list item,
+      the item is not well-typed until it is fully created, so a type system for denicek would need to account for this.
+    </p>
+
+    <p style="font-weight:600;">If any of these problems interest you and want to collaborate, I'd love to hear from you: <a href="mailto:tomas@tomasp.net">tomas@tomasp.net</a>!</p>
+
+
+    <h3>More information</h3>
     <ul class="icons">
-      <li><i class="las la-file-alt"></i> For more information, <a href="https://tomasp.net/academic/papers/denicek/uist-2025.pdf">read the Denicek paper</a> (UIST 2025).</li>
-      <li><i class="las la-film"></i> Watch our <a href="https://www.youtube.com/watch?v=xNl7XSgGZpY">5 minute overview</a> or
-      <a href="https://www.youtube.com/watch?v=P2WcNWkt6ts">30 seconds teaser</a>.</li>
+      <li><i class="las la-file-alt"></i> For more information, <a href="https://tomasp.net/academic/papers/denicek/">read the Denicek paper</a> (UIST 2025).</li>
+      <li><i class="las la-film"></i> Watch our <a href="https://www.youtube.com/watch?v=xNl7XSgGZpY">5 minute overview</a> or <a href="https://www.youtube.com/watch?v=P2WcNWkt6ts">30 seconds teaser</a>.</li>
       <li><i class="las la-code"></i> Explore the poorly documented <a href="https://github.com/d3sprog/denicek">Denicek source code</a>. </li>
+      <li><i class="las la-database"></i> Earlier paper on <a href="https://tomasp.net/academic/papers/schema/">schema evolution</a> (Prog 2024) proposed some of the demos.</li>
+      <li><i class="las la-code-branch"></i> <a href="https://github.com/krsion/mydenicek/">MyDenicek</a> is a project building a CRDT-based version of Denicek.</li>
     </ul>
   </section>
   <script type="module" src="/src/main.fs.js"></script>  

@@ -152,7 +152,7 @@ module WebDemo =
           let stepEl = Browser.Dom.document.getElementById(state.DemoId + "-" + g)
           let speed = stepEl?dataset?speed
           let speed = match System.Double.TryParse(speed) with true, f -> f | _ -> 1.0
-          if auto then Browser.Dom.window.setTimeout((fun () -> trigger (PlayStep true)), int (float es.[i].Timeout / speed / 100.)) |> ignore
+          if auto then Browser.Dom.window.setTimeout((fun () -> trigger (PlayStep true)), int (float es.[i].Timeout / speed)) |> ignore
           update appUpdate logAppEvent state trigger (ApplicationEvent es.[i].Event) |> withRepl auto step (i + 1)
     | PlayStep _ -> state
         
@@ -294,7 +294,7 @@ module WebnicekDemos =
 
   let loadData () = async { 
     let data = [ "avia.csv"; "rail.csv" ]
-    let! csvs = [ for d in data -> Webnicek.Loader.asyncRequest $"/essay/{d}" ] |> Async.Parallel
+    let! csvs = [ for d in data -> Webnicek.Loader.asyncRequest $"essay/{d}" ] |> Async.Parallel
     return Map.ofSeq (Seq.zip data (Seq.map Webnicek.Loader.readCsvWithHeading csvs)) }
 
   let startDemos logAppEvent = async {
@@ -335,7 +335,7 @@ module DatnicekDemos =
 
   let loadData () = async { 
     let data = [ "eurostat/avia.tsv" ]
-    let! tsvs = [ for d in data -> Datnicek.Loader.asyncRequest $"/data/{d}" ] |> Async.Parallel
+    let! tsvs = [ for d in data -> Datnicek.Loader.asyncRequest $"data/{d}" ] |> Async.Parallel
     return Map.ofSeq (Seq.zip data (Seq.map Datnicek.Loader.readTsv tsvs)) }
 
   let startDemos logAppEvent = async {

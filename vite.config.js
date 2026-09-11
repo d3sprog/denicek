@@ -6,6 +6,7 @@ import { resolve } from "path";
 // and are served at the root (e.g. /data/..., /demos/...).
 export default defineConfig({
   server: { port: 8080 },
+  base: "./",
   build: {
     outDir: "dist",
     rollupOptions: {
