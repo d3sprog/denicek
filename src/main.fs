@@ -7,11 +7,11 @@ open Browser.Dom
 // Application state
 // --------------------------------------------------------------------------------------
 
+// The essay is the default - when deployed, 'essay.html' is renamed to 'index.html'
+// and served from the site root, so it cannot be detected by the file name.
 if document.URL.Contains("webnicek.html") then
   Webnicek.Loader.start ()
-
-if document.URL.Contains("datnicek.html") then
+elif document.URL.Contains("datnicek.html") then
   Datnicek.Loader.start ()
-
-if document.URL.Contains("essay.html") then
+else
   Essay.Loader.start ()

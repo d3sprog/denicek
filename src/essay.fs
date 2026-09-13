@@ -93,6 +93,20 @@ module WebDemo =
           h?i ["class" => "las la-undo-alt"] []
         ]
       ]
+      // Only visible on narrow screens, where the description is below the demo
+      yield h?div [ "class" => "steplink" ] [
+        h?a [ 
+          "href" => "javascript:;"
+          "title" => "Scroll to the description of the current step"
+          "click" =!> fun _ _ -> 
+            let el = Browser.Dom.document.getElementById(state.DemoId + "-" + state.ReplaySteps.[step].Name)
+            let opts = Fable.Core.JsInterop.jsOptions<Browser.Types.ScrollIntoViewOptions>(fun o -> 
+              o.behavior <- Browser.Types.ScrollBehavior.Smooth)
+            if el <> null then el.scrollIntoView(opts) ] [
+          h?i ["class" => "las la-angle-double-down"] []
+          text "description"
+        ]
+      ]
       for i, s in Seq.indexed state.ReplaySteps do
         if i <> 0 then yield h?div ["class" => "line" ] []         
         yield renderStep state step i s.Name
